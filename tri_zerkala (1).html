@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Три зеркала твоих денег — финансовая диагностика</title>
+<style>
+:root {
+  --navy: #1a2b4a;
+  --navy-light: #243756;
+  --gold: #d4af37;
+  --gold-soft: #e8c969;
+  --cream: #f5f1e8;
+  --paper: #faf6e9;
+  --grey: #5a5a5a;
+  --grey-light: #8a8a8a;
+  --border: #d4ccb4;
+  --red: #c8553d;
+  --green: #5a7a4a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--cream);
+  color: var(--navy);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: 44px;
+  font-weight: bold;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: bold;
+  line-height: 1.15;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  font-size: 18px;
+  color: var(--navy-light);
+  line-height: 1.5;
+  margin-bottom: 32px;
+  max-width: 640px;
+}
+
+.intro {
+  background: var(--paper);
+  border-left: 4px solid var(--gold);
+  padding: 20px 24px;
+  margin-bottom: 40px;
+  font-style: italic;
+  color: var(--navy-light);
+  font-size: 16px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 40px 0;
+  position: relative;
+}
+.divider::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 60px;
+  height: 3px;
+  background: var(--gold);
+}
+
+/* ============ STEP CONTAINER ============ */
+.step {
+  display: none;
+  animation: fadeUp 0.6s ease-out;
+}
+.step.active { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.step-number {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+.step-number::before {
+  content: '';
+  display: inline-block;
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+/* ============ FORMS ============ */
+.field-group {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  border-radius: 2px;
+}
+.field-label {
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.field-hint {
+  font-size: 13px;
+  color: var(--grey-light);
+  margin-bottom: 14px;
+}
+
+.input-with-unit {
+  position: relative;
+}
+.input-with-unit input {
+  width: 100%;
+  padding: 14px 50px 14px 16px;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--cream);
+  color: var(--navy);
+  outline: none;
+  font-weight: bold;
+  transition: border-color 0.2s, background 0.2s;
+}
+.input-with-unit input::placeholder {
+  color: var(--grey-light);
+  font-weight: normal;
+}
+.input-with-unit input:focus {
+  border-color: var(--gold);
+  background: white;
+}
+.input-with-unit .unit {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--grey-light);
+  font-size: 18px;
+  pointer-events: none;
+  font-weight: bold;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 500px) {
+  .row-2 { grid-template-columns: 1fr; }
+}
+
+.choice-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.choice-btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 12px 14px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+.choice-btn:hover { border-color: var(--gold); }
+.choice-btn.active {
+  background: var(--navy);
+  color: var(--gold);
+  border-color: var(--navy);
+  font-weight: bold;
+}
+
+.choice-btn .sub {
+  display: block;
+  font-size: 12px;
+  color: var(--grey-light);
+  font-weight: normal;
+  margin-top: 4px;
+}
+.choice-btn.active .sub {
+  color: var(--gold-soft);
+}
+
+.calc-btn {
+  width: 100%;
+  margin-top: 28px;
+  padding: 18px 32px;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  background: var(--navy);
+  color: var(--gold);
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+.calc-btn:hover:not(:disabled) {
+  background: var(--gold);
+  color: var(--navy);
+}
+.calc-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ============ RESULT ============ */
+.result {
+  display: none;
+  margin-top: 48px;
+}
+.result.show {
+  display: block;
+  animation: fadeUp 0.6s ease-out;
+}
+
+.result-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.hero-result {
+  margin-bottom: 36px;
+}
+.big-number {
+  font-size: 64px;
+  font-weight: bold;
+  line-height: 1;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.big-number .currency {
+  font-size: 40px;
+  color: var(--gold);
+  margin-left: 4px;
+}
+.big-number.negative {
+  color: var(--red);
+}
+.big-caption {
+  font-size: 17px;
+  color: var(--grey);
+  line-height: 1.4;
+}
+
+/* Reality (dark) */
+.reality-block {
+  background: var(--navy);
+  color: white;
+  padding: 28px 24px;
+  margin-bottom: 32px;
+  border-left: 4px solid var(--gold);
+}
+.reality-block .r-label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+.reality-block .r-value {
+  font-size: 26px;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+.reality-block .r-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+.reality-block .r-text b { color: var(--gold); }
+
+/* Comparison */
+.compare-block {
+  background: var(--paper);
+  border: 1px solid var(--gold);
+  padding: 28px;
+  margin-bottom: 32px;
+  border-radius: 2px;
+}
+.compare-block h3 {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+.compare-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px dashed rgba(212, 175, 55, 0.4);
+  font-size: 16px;
+  gap: 12px;
+}
+.compare-line:last-child {
+  border-bottom: none;
+  font-weight: bold;
+  padding-top: 14px;
+  border-top: 2px solid var(--navy);
+  color: var(--navy);
+  margin-top: 4px;
+  font-size: 17px;
+}
+.compare-line .label { color: var(--navy-light); }
+.compare-line .value { font-weight: bold; color: var(--navy); text-align: right; }
+.compare-line .value.good { color: var(--green); }
+.compare-line .value.bad { color: var(--red); }
+
+/* Inflation strip */
+.inflation-strip {
+  background: rgba(200, 85, 61, 0.08);
+  border: 1px solid rgba(200, 85, 61, 0.3);
+  padding: 18px 22px;
+  margin-bottom: 28px;
+  border-radius: 2px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--navy-light);
+}
+.inflation-strip .infl-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+.inflation-strip b {
+  color: var(--red);
+  font-weight: bold;
+}
+
+/* Salary calendar */
+.calendar-block {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 24px;
+  margin-bottom: 32px;
+  border-radius: 2px;
+}
+.calendar-block h3 {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.calendar-block .cal-hint {
+  font-size: 13px;
+  color: var(--grey-light);
+  margin-bottom: 20px;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+@media (max-width: 500px) {
+  .cal-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.cal-cell {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  padding: 12px 8px;
+  text-align: center;
+  border-radius: 2px;
+  position: relative;
+  transition: all 0.3s;
+}
+.cal-cell.has-payout {
+  background: var(--navy);
+  color: var(--gold);
+  border-color: var(--navy);
+}
+.cal-cell .month {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey-light);
+  margin-bottom: 4px;
+}
+.cal-cell.has-payout .month {
+  color: var(--gold-soft);
+}
+.cal-cell .amount {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--navy);
+}
+.cal-cell.has-payout .amount {
+  color: var(--gold);
+  font-size: 15px;
+}
+.cal-cell.has-payout .amount-big {
+  color: white;
+  font-size: 16px;
+}
+.cal-total {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 2px solid var(--navy);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 16px;
+}
+.cal-total .lbl { color: var(--navy-light); }
+.cal-total .val {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+/* Three scenarios for pension */
+.scenarios {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+@media (max-width: 600px) {
+  .scenarios { grid-template-columns: 1fr; }
+}
+.scenario {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 22px 18px;
+  border-radius: 2px;
+  text-align: center;
+  position: relative;
+}
+.scenario.winner {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: white;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(26, 43, 74, 0.15);
+}
+.scenario.winner::before {
+  content: 'РЕАЛЬНЫЙ ВЫХОД';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.scenario .s-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--grey);
+  font-weight: bold;
+  margin-bottom: 10px;
+  min-height: 32px;
+}
+.scenario.winner .s-label { color: var(--gold-soft); }
+.scenario .s-value {
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.scenario.winner .s-value { color: var(--gold); }
+.scenario .s-unit {
+  font-size: 13px;
+  color: var(--grey);
+  margin-bottom: 12px;
+}
+.scenario.winner .s-unit { color: rgba(255,255,255,0.7); }
+.scenario .s-desc {
+  font-size: 13px;
+  color: var(--navy-light);
+  line-height: 1.4;
+  text-align: left;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+.scenario.winner .s-desc {
+  color: rgba(255,255,255,0.85);
+  border-top-color: rgba(255,255,255,0.2);
+}
+
+/* Verdict */
+.verdict {
+  background: white;
+  border: 2px solid var(--navy);
+  padding: 28px;
+  margin: 32px 0;
+}
+.verdict-title {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--navy);
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+.verdict-body {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--navy);
+}
+.verdict-body b { color: var(--navy); }
+.verdict-body .gold { color: var(--gold); }
+
+/* Continue button */
+.continue-btn {
+  display: block;
+  width: 100%;
+  margin-top: 40px;
+  padding: 22px 32px;
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  border-radius: 2px;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+.continue-btn:hover {
+  background: var(--navy);
+  color: var(--gold);
+}
+.continue-btn .sub {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: normal;
+  margin-top: 6px;
+  opacity: 0.75;
+}
+
+/* Micro fact (between steps) */
+.micro-fact {
+  background: linear-gradient(135deg, var(--paper) 0%, var(--cream) 100%);
+  border: 1px solid var(--border);
+  padding: 24px 28px;
+  margin: 40px 0;
+  border-radius: 2px;
+  position: relative;
+}
+.micro-fact .mf-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.micro-fact .mf-body {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--navy);
+  font-style: italic;
+}
+.micro-fact .mf-body b {
+  font-style: normal;
+  font-weight: bold;
+}
+.micro-fact .mf-source {
+  font-size: 12px;
+  color: var(--grey-light);
+  margin-top: 10px;
+  font-style: normal;
+}
+
+/* Final CTA — return to bot */
+.final-cta {
+  background: var(--navy);
+  color: white;
+  padding: 44px 32px;
+  margin-top: 48px;
+  border-left: 6px solid var(--gold);
+  border-radius: 2px;
+  text-align: center;
+}
+.final-cta .fc-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+.final-cta h2 {
+  color: var(--gold);
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+.final-cta .fc-text {
+  font-size: 17px;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 16px;
+  text-align: left;
+  max-width: 580px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.final-cta .fc-text b { color: var(--gold); }
+.final-cta .fc-summary {
+  background: rgba(212, 175, 55, 0.08);
+  border-left: 3px solid var(--gold);
+  padding: 18px 22px;
+  margin: 24px auto;
+  font-size: 15px;
+  text-align: left;
+  max-width: 580px;
+  line-height: 1.7;
+}
+.final-cta .fc-summary .s-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.final-cta .fc-summary .s-line:last-child { margin-bottom: 0; }
+.final-cta .fc-summary .s-label {
+  color: rgba(255,255,255,0.7);
+}
+.final-cta .fc-summary .s-val {
+  color: var(--gold);
+  font-weight: bold;
+  text-align: right;
+}
+
+.bot-button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 20px 44px;
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  border-radius: 2px;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.bot-button:hover {
+  background: white;
+  color: var(--navy);
+  transform: translateY(-1px);
+}
+.bot-button .arrow {
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform 0.2s;
+}
+.bot-button:hover .arrow {
+  transform: translateX(4px);
+}
+
+.disclaimer {
+  margin-top: 40px;
+  padding: 16px 20px;
+  background: rgba(212, 175, 55, 0.06);
+  border-left: 2px solid var(--gold);
+  font-size: 13px;
+  color: var(--grey);
+  line-height: 1.5;
+}
+.disclaimer b { color: var(--navy); }
+
+/* Progress indicator */
+.progress {
+  position: sticky;
+  top: 0;
+  background: var(--cream);
+  padding: 14px 0;
+  margin: -48px -24px 32px;
+  padding-left: 24px;
+  padding-right: 24px;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+}
+.progress-bar {
+  display: flex;
+  gap: 6px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.progress-cell {
+  flex: 1;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  transition: background 0.4s;
+}
+.progress-cell.done { background: var(--gold); }
+.progress-cell.current {
+  background: var(--gold);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@media (max-width: 600px) {
+  .wrap { padding: 32px 16px 64px; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 24px; }
+  .lede { font-size: 16px; }
+  .big-number { font-size: 48px; }
+  .big-number .currency { font-size: 28px; }
+  .scenario .s-value { font-size: 24px; }
+  .progress { margin: -32px -16px 24px; padding-left: 16px; padding-right: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress">
+  <div class="progress-bar">
+    <div class="progress-cell current" id="prog0"></div>
+    <div class="progress-cell" id="prog1"></div>
+    <div class="progress-cell" id="prog2"></div>
+    <div class="progress-cell" id="prog3"></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============================================
+       ШАГ 0 — INTRO
+       ============================================ -->
+  <div class="step active" id="step0">
+    <div class="eyebrow">Финансовая диагностика — 5 минут</div>
+    <h1>Три зеркала<br>твоих денег</h1>
+    <p class="lede">Что у тебя есть сейчас. Что могло бы быть. И что будет, когда выйдешь на пенсию. Три расчёта на твоих собственных цифрах — без приукрашиваний, по формулам, которые можно проверить.</p>
+
+    <div class="intro">
+      Я Сергей Романов, занимаюсь инвестициями 13 лет. Эту диагностику собрал, потому что 9 из 10 людей, с которыми я разговариваю, не представляют, сколько денег они теряют прямо сейчас — просто потому, что не считали. Здесь посчитаем вместе. На твоих суммах, твоей зарплате, твоём возрасте. В конце — три картинки твоего финансового будущего.
+    </div>
+
+    <div class="field-group" style="background: var(--paper); border-color: var(--gold);">
+      <div class="field-label" style="margin-bottom: 14px;">Что внутри</div>
+      <div style="font-size: 15px; line-height: 1.7; color: var(--navy-light);">
+        <b style="color: var(--navy);">Зеркало 1. Настоящее.</b> Сколько ты <i>уже</i> теряешь, держа деньги на вкладе.<br>
+        <b style="color: var(--navy);">Зеркало 2. Возможное.</b> Какую «вторую зарплату» может приносить твой капитал каждый месяц.<br>
+        <b style="color: var(--navy);">Зеркало 3. Будущее.</b> Какая у тебя будет пенсия — в трёх сценариях.
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="goToStep(1)">Начать диагностику</button>
+
+    <div style="text-align: center; margin-top: 16px; font-size: 13px; color: var(--grey-light);">
+      Все расчёты остаются на этой странице — никто их не видит
+    </div>
+  </div>
+
+  <!-- ============================================
+       ШАГ 1 — ВКЛАД vs ОБЛИГАЦИИ
+       ============================================ -->
+  <div class="step" id="step1">
+    <div class="step-number">Зеркало 1 — Настоящее</div>
+    <h2>Сколько ты теряешь<br>на вкладе</h2>
+    <p class="lede">Вклад под 18% звучит хорошо. Пока не сравнишь с тем, что мог бы получать на тех же деньгах в облигациях. Введи свои цифры — посчитаю разницу за выбранный срок.</p>
+
+    <div class="field-group">
+      <div class="field-label">Сколько у тебя на вкладе</div>
+      <div class="field-hint">Или сколько планируешь положить — даже круглая прикидка подойдёт</div>
+      <div class="input-with-unit">
+        <input type="text" id="depositAmount" placeholder="например, 500 000" inputmode="numeric" autocomplete="off">
+        <span class="unit">₽</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Под какой процент</div>
+      <div class="field-hint">Текущая ставка по твоему вкладу. Сейчас банки дают 14–18% годовых</div>
+      <div class="input-with-unit">
+        <input type="text" id="depositRate" placeholder="например, 16" inputmode="decimal" autocomplete="off">
+        <span class="unit">%</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">На какой срок</div>
+      <div class="field-hint">Сколько лет планируешь держать эти деньги</div>
+      <div class="choice-row">
+        <button class="choice-btn" data-depterm="1">1 год</button>
+        <button class="choice-btn active" data-depterm="3">3 года</button>
+        <button class="choice-btn" data-depterm="5">5 лет</button>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Что делаешь с процентами</div>
+      <div class="field-hint">Снимаешь и тратишь — или оставляешь на вкладе, чтобы они тоже приносили доход</div>
+      <div class="choice-row">
+        <button class="choice-btn active" data-depcap="yes">Капитализация<span class="sub">проценты остаются</span></button>
+        <button class="choice-btn" data-depcap="no">Снимаю<span class="sub">проценты ухожу тратить</span></button>
+      </div>
+    </div>
+
+    <button class="calc-btn" id="calcBtn1" disabled>Посчитать разницу</button>
+
+    <div class="result" id="result1">
+      <div class="divider"></div>
+
+      <div class="result-eyebrow">Сколько ты теряешь</div>
+      <div class="hero-result">
+        <div class="big-number negative">−<span id="lossAmount">0</span> <span class="currency">₽</span></div>
+        <div class="big-caption" id="lossCaption">— столько ты недополучишь за выбранный срок</div>
+      </div>
+
+      <div class="inflation-strip">
+        <div class="infl-eyebrow">Что съест инфляция</div>
+        За <span id="inflTerm">3 года</span> инфляция в среднем 7% обесценит твою покупательную способность примерно на <b id="inflLoss">— ₽</b>. Это значит: вклад вернёт тебе номинально больше денег, но купить на них ты сможешь меньше.
+      </div>
+
+      <div class="compare-block">
+        <h3>Откуда взялась эта разница</h3>
+        <div id="compareLines1"></div>
+      </div>
+
+      <div class="verdict">
+        <div class="verdict-title">Что это значит</div>
+        <div class="verdict-body" id="verdict1"></div>
+      </div>
+    </div>
+
+    <div class="micro-fact" id="microFact1" style="display: none;">
+      <div class="mf-eyebrow">Цифра на полях</div>
+      <div class="mf-body">
+        <b>11 месяцев</b> — средний срок вклада россиянина по данным ЦБ. При этом ставку ЦБ пересматривают каждые 6 недель, и она уже идёт вниз. Облигации, в отличие от вкладов, фиксируют доходность на годы вперёд — независимо от того, что решит ЦБ через месяц.
+      </div>
+      <div class="mf-source">Источник: статистика ЦБ РФ по вкладам, 2025</div>
+    </div>
+
+    <button class="continue-btn" id="continueBtn1" style="display: none;" onclick="goToStep(2)">
+      Дальше — Зеркало 2
+      <span class="sub">а сколько можно получать каждый месяц?</span>
+    </button>
+  </div>
+
+  <!-- ============================================
+       ШАГ 2 — ВТОРАЯ ЗАРПЛАТА
+       ============================================ -->
+  <div class="step" id="step2">
+    <div class="step-number">Зеркало 2 — Возможное</div>
+    <h2>Какую вторую зарплату<br>может приносить твой капитал</h2>
+    <p class="lede">Облигации платят купоны — это похоже на проценты по вкладу, только они приходят на счёт каждый месяц или квартал, как зарплата. Введи сумму — покажу твой персональный «зарплатный календарь» на год.</p>
+
+    <div class="field-group">
+      <div class="field-label">Какую сумму готов вложить</div>
+      <div class="field-hint" id="amount2Hint">Эта сумма из Зеркала 1 — можешь поменять, если планируешь вложить больше или меньше</div>
+      <div class="input-with-unit">
+        <input type="text" id="investAmount" placeholder="например, 500 000" inputmode="numeric" autocomplete="off">
+        <span class="unit">₽</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Какой уровень риска подходит</div>
+      <div class="field-hint">От этого зависит доходность портфеля. Чем выше доходность — тем выше волатильность</div>
+      <div class="choice-row">
+        <button class="choice-btn" data-risk="low">
+          Спокойный
+          <span class="sub">ОФЗ, ~15%</span>
+        </button>
+        <button class="choice-btn active" data-risk="mid">
+          Умеренный
+          <span class="sub">ОФЗ + корпораты, ~17%</span>
+        </button>
+        <button class="choice-btn" data-risk="high">
+          Активный
+          <span class="sub">+ ВДО, ~20%</span>
+        </button>
+      </div>
+    </div>
+
+    <button class="calc-btn" id="calcBtn2" disabled>Посчитать вторую зарплату</button>
+
+    <div class="result" id="result2">
+      <div class="divider"></div>
+
+      <div class="result-eyebrow">Твоя вторая зарплата</div>
+      <div class="hero-result">
+        <div class="big-number"><span id="monthlyIncome">0</span> <span class="currency">₽/мес</span></div>
+        <div class="big-caption" id="monthlyCaption">— в среднем будет капать тебе купонами каждый месяц</div>
+      </div>
+
+      <div class="calendar-block">
+        <h3>Твой зарплатный календарь на год</h3>
+        <div class="cal-hint">Реальные облигации платят купоны неравномерно: где-то ежемесячно, где-то раз в квартал. Если собрать портфель из 5–7 бумаг с разными датами выплат — получится примерно так:</div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-total">
+          <span class="lbl">Всего за год</span>
+          <span class="val" id="calYearTotal">— ₽</span>
+        </div>
+      </div>
+
+      <div class="reality-block">
+        <div class="r-label">А что было бы на вкладе</div>
+        <div class="r-value" id="vsDeposit">—</div>
+        <div class="r-text" id="vsDepositText">—</div>
+      </div>
+
+      <div class="compare-block">
+        <h3>Как устроен такой портфель</h3>
+        <div id="portfolioBreakdown"></div>
+      </div>
+
+      <div class="inflation-strip">
+        <div class="infl-eyebrow">И ещё про инфляцию</div>
+        Купонная доходность <b id="portfRate2">17%</b> при инфляции 7% даёт реальную доходность около <b id="realRate">10%</b> годовых. Вклад под 16% после инфляции — это всего <b>9%</b> реальной доходности. Разница накапливается на длинной дистанции.
+      </div>
+
+      <div class="verdict">
+        <div class="verdict-title">Что это значит</div>
+        <div class="verdict-body" id="verdict2"></div>
+      </div>
+    </div>
+
+    <div class="micro-fact" id="microFact2" style="display: none;">
+      <div class="mf-eyebrow">Цифра на полях</div>
+      <div class="mf-body">
+        В 2025 году объём корпоративных облигаций в обращении на Мосбирже превысил <b>30 триллионов рублей</b>. Это в 1,5 раза больше, чем все вклады физлиц в Сбербанке. Большинство этих денег — не от случайных розничных инвесторов, а от тех, кто понимает, что вклад — это инструмент на 6–12 месяцев, а не способ копить капитал.
+      </div>
+      <div class="mf-source">Источник: данные Мосбиржи, отчёт за III квартал 2025</div>
+    </div>
+
+    <button class="continue-btn" id="continueBtn2" style="display: none;" onclick="goToStep(3)">
+      Дальше — Зеркало 3
+      <span class="sub">а что будет, когда ты выйдешь на пенсию?</span>
+    </button>
+  </div>
+
+  <!-- ============================================
+       ШАГ 3 — ПЕНСИЯ (3 сценария)
+       ============================================ -->
+  <div class="step" id="step3">
+    <div class="step-number">Зеркало 3 — Будущее</div>
+    <h2>Какая у тебя будет<br>пенсия</h2>
+    <p class="lede">Государство посчитает тебе одну сумму. Но настоящая пенсия — это то, что получится сложить из трёх частей: государство + твои накопления + то, как они работают. Покажу три сценария на твоих цифрах.</p>
+
+    <div class="field-group">
+      <div class="field-label">Твоя официальная зарплата</div>
+      <div class="field-hint">«Белая» зарплата — с которой работодатель платит в СФР. До вычета НДФЛ</div>
+      <div class="input-with-unit">
+        <input type="text" id="salary" placeholder="например, 80 000" inputmode="numeric" autocomplete="off">
+        <span class="unit">₽</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Твой пол</div>
+      <div class="field-hint">От этого зависит возраст выхода на пенсию</div>
+      <div class="choice-row">
+        <button class="choice-btn" data-gender="female">Женщина</button>
+        <button class="choice-btn" data-gender="male">Мужчина</button>
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div class="field-group">
+        <div class="field-label">Текущий возраст</div>
+        <div class="field-hint">Полных лет</div>
+        <div class="input-with-unit">
+          <input type="text" id="age" placeholder="35" inputmode="numeric" autocomplete="off">
+          <span class="unit">лет</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Текущий стаж</div>
+        <div class="field-hint">Сколько лет уже работаешь официально</div>
+        <div class="input-with-unit">
+          <input type="text" id="stage" placeholder="10" inputmode="numeric" autocomplete="off">
+          <span class="unit">лет</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label">Сколько готов откладывать в месяц</div>
+      <div class="field-hint">Сумма, которую можешь регулярно откладывать сейчас. Даже 5–10 тысяч на длинной дистанции дают эффект</div>
+      <div class="input-with-unit">
+        <input type="text" id="savings" placeholder="например, 15 000" inputmode="numeric" autocomplete="off">
+        <span class="unit">₽/мес</span>
+      </div>
+    </div>
+
+    <button class="calc-btn" id="calcBtn3" disabled>Посчитать пенсию в трёх сценариях</button>
+
+    <div class="result" id="result3">
+      <div class="divider"></div>
+
+      <div class="result-eyebrow">Три сценария твоей пенсии</div>
+      <p class="lede" style="margin-bottom: 28px;">Все суммы — в покупательной способности 2026 года. То есть «вот столько товаров и услуг по нынешним ценам ты сможешь купить».</p>
+
+      <div class="scenarios">
+        <div class="scenario">
+          <div class="s-label">Только государство</div>
+          <div class="s-value"><span id="scenario1Value">0</span></div>
+          <div class="s-unit">₽/мес</div>
+          <div class="s-desc" id="scenario1Desc">—</div>
+        </div>
+        <div class="scenario">
+          <div class="s-label">Государство + вклад</div>
+          <div class="s-value"><span id="scenario2Value">0</span></div>
+          <div class="s-unit">₽/мес</div>
+          <div class="s-desc" id="scenario2Desc">—</div>
+        </div>
+        <div class="scenario winner">
+          <div class="s-label">Государство + облигации</div>
+          <div class="s-value"><span id="scenario3Value">0</span></div>
+          <div class="s-unit">₽/мес</div>
+          <div class="s-desc" id="scenario3Desc">—</div>
+        </div>
+      </div>
+
+      <div class="reality-block">
+        <div class="r-label">Что это значит на практике</div>
+        <div class="r-value" id="pensionReality">—</div>
+        <div class="r-text" id="pensionRealityText">—</div>
+      </div>
+
+      <div class="compare-block">
+        <h3>Откуда взялись эти цифры</h3>
+        <div id="pensionBreakdown"></div>
+      </div>
+
+      <div class="inflation-strip">
+        <div class="infl-eyebrow">Почему разница такая большая</div>
+        За <span id="yearsToRetire">— лет</span> до пенсии работает не просто процент, а <b>сложный процент</b>. На вкладе ставка постоянно пересматривается вниз, а у облигаций — фиксируется при покупке. Каждый купон, который ты реинвестируешь, начинает приносить свой собственный купон. На горизонте 15–20 лет это даёт капитал в 2–3 раза больше, чем простое накопление на вкладе.
+      </div>
+
+      <div class="verdict">
+        <div class="verdict-title">Главный вывод</div>
+        <div class="verdict-body" id="verdict3"></div>
+      </div>
+    </div>
+
+    <button class="continue-btn" id="continueBtn3" style="display: none;" onclick="goToStep(4)">
+      Получить итоги диагностики
+      <span class="sub">и забрать готовые портфели в боте</span>
+    </button>
+  </div>
+
+  <!-- ============================================
+       ШАГ 4 — FINAL (вернись в бот)
+       ============================================ -->
+  <div class="step" id="step4">
+    <div class="step-number">Финал диагностики</div>
+    <h2>Что ты теперь знаешь<br>о своих деньгах</h2>
+
+    <div class="final-cta">
+      <div class="fc-eyebrow">Твоя личная сводка</div>
+      <h2>Три зеркала показали:</h2>
+
+      <div class="fc-summary" id="finalSummary">
+        <div class="s-line">
+          <span class="s-label">Теряешь на вкладе за <span id="finalTerm">3 года</span></span>
+          <span class="s-val" id="finalLoss">— ₽</span>
+        </div>
+        <div class="s-line">
+          <span class="s-label">Мог бы получать каждый месяц</span>
+          <span class="s-val" id="finalMonthly">— ₽</span>
+        </div>
+        <div class="s-line">
+          <span class="s-label">Разница в пенсии (государство vs облигации)</span>
+          <span class="s-val" id="finalPensionDiff">— ₽/мес</span>
+        </div>
+      </div>
+
+      <div class="fc-text">
+        Это математика, а не маркетинг. Цифры считаются по тем же формулам, по которым работают банки, СФР и Мосбиржа. Разница только в том, что обычно никто не складывает все три расчёта вместе.
+      </div>
+
+      <div class="fc-text">
+        Теперь — самое главное. Знать, <b>сколько</b> ты теряешь, недостаточно. Нужно знать, <b>какие конкретно</b> облигации покупать, через какого брокера, как открыть ИИС, что делать с купонами. Я собрал <b>3 готовых портфеля</b> — под разный карман и риск-аппетит. С конкретными бумагами, доходностью, графиком купонов.
+      </div>
+
+      <div class="fc-text">
+        <b>Возвращайся в бот — портфели уже ждут тебя там.</b>
+      </div>
+
+      <a href="https://t.me/" class="bot-button" id="botLink">
+        Вернуться в бот за портфелями
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="disclaimer">
+      <b>Методика расчётов.</b> Доходность портфеля облигаций (15–20% годовых) основана на текущей конъюнктуре российского долгового рынка на 2026 год: ОФЗ дают 14–16% годовых, корпоративные облигации первого эшелона — 16–19%, ВДО — 20–25%. Инфляция 7% — среднегодовая за последние 10 лет в РФ (Росстат). Расчёт пенсии — по формуле СФР 2026: фиксированная выплата 9 584,69 ₽ + ИПК × 156,76 ₽. Возраст выхода: 60 (Ж) / 65 (М). Расчёт сценариев накоплений: ежемесячные взносы под фиксированную ставку с капитализацией. Капитал на пенсии генерирует доход без проедания тела. Все расчёты — в покупательной способности 2026 года, упрощённо. Реальные суммы могут отличаться из-за изменений ставок, налогов, индексаций и личных обстоятельств.
+    </div>
+
+    <div style="text-align: center; margin-top: 28px;">
+      <button class="continue-btn" style="background: transparent; color: var(--navy); border: 1px solid var(--border);" onclick="resetAll()">
+        Пройти диагностику заново
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ============================================
+// КОНСТАНТЫ
+// ============================================
+const INFLATION = 0.07;           // 7% инфляция
+const PORTFOLIO_RATE = 0.17;      // 17% — средняя доходность портфеля облигаций (центр диапазона 15-20%)
+const PORTFOLIO_LOW = 0.15;       // спокойный
+const PORTFOLIO_MID = 0.17;       // умеренный
+const PORTFOLIO_HIGH = 0.20;      // активный
+const PENSION_PORTFOLIO_RATE = 0.15; // на длинной дистанции консервативнее
+
+// Константы пенсионной системы 2026
+const POINT_VALUE = 156.76;
+const FIXED_PAYMENT = 9584.69;
+const MAX_BASE_YEAR = 2979000;
+const RETIRE_AGE_F = 60;
+const RETIRE_AGE_M = 65;
+
+// ============================================
+// STATE
+// ============================================
+const state = {
+  step1: { amount: 0, rate: 0, term: 3, capitalization: true, depositGain: 0, bondGain: 0, loss: 0 },
+  step2: { amount: 0, risk: 'mid', rate: PORTFOLIO_MID, monthly: 0, yearly: 0 },
+  step3: { salary: 0, gender: null, age: 0, stage: 0, savings: 0, scenarios: {} }
+};
+
+// ============================================
+// UTILS
+// ============================================
+function rawNumber(str) {
+  return parseFloat((str || '').toString().replace(/\s/g, '').replace(',', '.').replace(/[^\d.]/g, '')) || 0;
+}
+function formatWithSpaces(num) {
+  if (num === 0 || isNaN(num)) return '0';
+  return Math.round(num).toLocaleString('ru-RU').replace(/,/g, ' ').replace(/\u00a0/g, ' ');
+}
+function fmt(num) { return formatWithSpaces(num); }
+function getYearWord(n) {
+  const lastDigit = n % 10;
+  const lastTwo = n % 100;
+  if (lastTwo >= 11 && lastTwo <= 14) return 'лет';
+  if (lastDigit === 1) return 'год';
+  if (lastDigit >= 2 && lastDigit <= 4) return 'года';
+  return 'лет';
+}
+
+// ============================================
+// NAVIGATION
+// ============================================
+function goToStep(n) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step' + n).classList.add('active');
+
+  // Progress
+  for (let i = 0; i <= 3; i++) {
+    const cell = document.getElementById('prog' + i);
+    cell.classList.remove('done', 'current');
+    if (i < n) cell.classList.add('done');
+    if (i === n - 1 && n <= 3) cell.classList.add('current');
+    if (n === 4 && i <= 3) cell.classList.add('done');
+  }
+
+  // Auto-fill step 2 amount from step 1
+  if (n === 2 && state.step1.amount) {
+    const inv = document.getElementById('investAmount');
+    if (!inv.value) {
+      inv.value = formatWithSpaces(state.step1.amount);
+      validateStep2();
+    }
+  }
+  // Auto-fill step 3 savings from step 1 difference / 36 months if relevant
+  if (n === 3 && state.step1.loss && !document.getElementById('savings').value) {
+    const suggested = Math.round(state.step1.loss / (state.step1.term * 12) / 1000) * 1000;
+    if (suggested >= 1000 && suggested <= 100000) {
+      document.getElementById('savings').placeholder = 'например, ' + formatWithSpaces(suggested);
+    }
+  }
+
+  // Smooth scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================
+// ШАГ 1 — Вклад vs облигации
+// ============================================
+const depositAmount = document.getElementById('depositAmount');
+const depositRate = document.getElementById('depositRate');
+const calcBtn1 = document.getElementById('calcBtn1');
+let depTerm = 3;
+let depCap = true;
+
+function formatInput(input) {
+  input.addEventListener('input', (e) => {
+    const cursorPos = e.target.selectionStart;
+    const raw = e.target.value.replace(/\s/g, '');
+    if (raw === '' || isNaN(raw)) { e.target.value = raw; return; }
+    const formatted = formatWithSpaces(parseFloat(raw));
+    e.target.value = formatted;
+  });
+}
+formatInput(depositAmount);
+
+depositRate.addEventListener('input', (e) => {
+  e.target.value = e.target.value.replace(/[^\d.,]/g, '').replace(',', '.');
+});
+
+[depositAmount, depositRate].forEach(inp => {
+  inp.addEventListener('input', validateStep1);
+});
+
+document.querySelectorAll('[data-depterm]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-depterm]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    depTerm = parseInt(btn.dataset.depterm);
+    validateStep1();
+  });
+});
+
+document.querySelectorAll('[data-depcap]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-depcap]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    depCap = btn.dataset.depcap === 'yes';
+    validateStep1();
+  });
+});
+
+function validateStep1() {
+  const a = rawNumber(depositAmount.value);
+  const r = parseFloat(depositRate.value);
+  calcBtn1.disabled = !(a >= 10000 && r > 0 && r < 100);
+}
+
+calcBtn1.addEventListener('click', calculateStep1);
+
+function calculateStep1() {
+  const amount = rawNumber(depositAmount.value);
+  const rate = parseFloat(depositRate.value) / 100;
+  const term = depTerm;
+  const cap = depCap;
+
+  // Доход вклада
+  let depositFinal;
+  if (cap) {
+    depositFinal = amount * Math.pow(1 + rate, term);
+  } else {
+    depositFinal = amount + amount * rate * term;
+  }
+  const depositGain = depositFinal - amount;
+
+  // Доход облигаций (с реинвестированием купонов)
+  const bondRate = PORTFOLIO_RATE;
+  const bondFinal = amount * Math.pow(1 + bondRate, term);
+  const bondGain = bondFinal - amount;
+
+  // Разница
+  const loss = bondGain - depositGain;
+
+  // Инфляция: что съест
+  const inflationLoss = amount * (Math.pow(1 + INFLATION, term) - 1);
+
+  // Save state
+  state.step1 = { amount, rate: rate * 100, term, capitalization: cap, depositGain, bondGain, loss, depositFinal, bondFinal };
+
+  // Render
+  document.getElementById('lossAmount').textContent = fmt(loss);
+  document.getElementById('lossCaption').textContent =
+    `— столько ты недополучишь за ${term} ${getYearWord(term)}, держа деньги на вкладе вместо облигаций`;
+
+  document.getElementById('inflTerm').textContent = `${term} ${getYearWord(term)}`;
+  document.getElementById('inflLoss').textContent = fmt(inflationLoss) + ' ₽';
+
+  // Compare lines
+  const cl = document.getElementById('compareLines1');
+  cl.innerHTML = `
+    <div class="compare-line">
+      <span class="label">Твоя сумма</span>
+      <span class="value">${fmt(amount)} ₽</span>
+    </div>
+    <div class="compare-line">
+      <span class="label">Ставка по вкладу</span>
+      <span class="value">${rate * 100}% годовых ${cap ? '(с капитализацией)' : '(без капитализации)'}</span>
+    </div>
+    <div class="compare-line">
+      <span class="label">За ${term} ${getYearWord(term)} вклад принесёт</span>
+      <span class="value bad">${fmt(depositGain)} ₽</span>
+    </div>
+    <div class="compare-line">
+      <span class="label">Аналогичный портфель ОФЗ + корпоратов (17% годовых, реинвестирование купонов)</span>
+      <span class="value good">${fmt(bondGain)} ₽</span>
+    </div>
+    <div class="compare-line">
+      <span class="label">Разница в твою сторону, если перейти из вклада в облигации</span>
+      <span class="value">+${fmt(loss)} ₽</span>
+    </div>
+  `;
+
+  // Verdict
+  const verdict1 = document.getElementById('verdict1');
+  const lossPct = (loss / amount * 100).toFixed(0);
+  const monthlyEquiv = Math.round(loss / (term * 12));
+
+  if (loss < amount * 0.05) {
+    verdict1.innerHTML = `
+      Разница в твоём случае относительно небольшая — <b>${fmt(loss)} ₽</b>, или <b>${lossPct}%</b> от исходной суммы. Это потому, что ставка по вкладу у тебя близка к доходности облигаций.<br><br>
+      Но есть важный момент: ставка по вкладу <b>не зафиксирована на долгие годы</b>. Банк может её изменить, и когда срок вклада закончится — новая ставка будет уже ниже (ЦБ снижает ключевую). А купонная доходность облигаций фиксируется в момент покупки и держится весь срок выпуска.
+    `;
+  } else {
+    verdict1.innerHTML = `
+      За ${term} ${getYearWord(term)} ты теряешь <b>${fmt(loss)} ₽</b>. Это примерно <b class="gold">${fmt(monthlyEquiv)} ₽ каждый месяц</b>, которые могли бы быть твоими — но остались в банке.<br><br>
+      Главная причина разницы: облигации фиксируют доходность на годы вперёд, а ставка по вкладам пересматривается каждые 6–12 месяцев — и в 2026 году она пойдёт только вниз (ЦБ начал цикл снижения ключевой ставки). Плюс купоны можно реинвестировать без потери срока — на вкладе с этим сложнее.
+    `;
+  }
+
+  document.getElementById('result1').classList.add('show');
+  document.getElementById('microFact1').style.display = 'block';
+  document.getElementById('continueBtn1').style.display = 'block';
+
+  setTimeout(() => {
+    document.getElementById('result1').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// ============================================
+// ШАГ 2 — Вторая зарплата
+// ============================================
+const investAmount = document.getElementById('investAmount');
+const calcBtn2 = document.getElementById('calcBtn2');
+let selectedRisk = 'mid';
+
+formatInput(investAmount);
+investAmount.addEventListener('input', validateStep2);
+
+document.querySelectorAll('[data-risk]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-risk]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedRisk = btn.dataset.risk;
+    validateStep2();
+  });
+});
+
+function validateStep2() {
+  const a = rawNumber(investAmount.value);
+  calcBtn2.disabled = !(a >= 10000);
+}
+
+calcBtn2.addEventListener('click', calculateStep2);
+
+function calculateStep2() {
+  const amount = rawNumber(investAmount.value);
+  let rate, riskLabel, portfolioBreakdown;
+
+  if (selectedRisk === 'low') {
+    rate = PORTFOLIO_LOW;
+    riskLabel = 'спокойный';
+    portfolioBreakdown = [
+      { name: 'ОФЗ длинные (10+ лет)', share: 60, yield: '14-15%' },
+      { name: 'ОФЗ короткие (1-3 года)', share: 30, yield: '15-16%' },
+      { name: 'Корпоративные первого эшелона', share: 10, yield: '16-17%' }
+    ];
+  } else if (selectedRisk === 'mid') {
+    rate = PORTFOLIO_MID;
+    riskLabel = 'умеренный';
+    portfolioBreakdown = [
+      { name: 'ОФЗ длинные', share: 40, yield: '14-15%' },
+      { name: 'Корпоративные первого эшелона', share: 40, yield: '16-19%' },
+      { name: 'Корпоративные второго эшелона', share: 20, yield: '19-21%' }
+    ];
+  } else {
+    rate = PORTFOLIO_HIGH;
+    riskLabel = 'активный';
+    portfolioBreakdown = [
+      { name: 'ОФЗ короткие', share: 20, yield: '15-16%' },
+      { name: 'Корпоративные первого эшелона', share: 30, yield: '16-19%' },
+      { name: 'Корпоративные второго эшелона', share: 30, yield: '19-22%' },
+      { name: 'ВДО (высокодоходные)', share: 20, yield: '22-25%' }
+    ];
+  }
+
+  const yearlyIncome = amount * rate;
+  const monthlyIncome = yearlyIncome / 12;
+
+  state.step2 = { amount, risk: selectedRisk, rate, monthly: monthlyIncome, yearly: yearlyIncome };
+
+  document.getElementById('monthlyIncome').textContent = fmt(monthlyIncome);
+  document.getElementById('monthlyCaption').textContent =
+    `— в среднем будет капать тебе купонами каждый месяц при ${riskLabel} портфеле`;
+
+  // Generate calendar — realistic distribution: 5-7 bonds with different coupon schedules
+  // Some pay quarterly, some monthly, some semi-annually
+  const months = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+  // Distribution pattern: simulate 6 bonds, quarterly + semi + monthly mix
+  // We want average = monthlyIncome, but with variance
+  const monthlyAvg = monthlyIncome;
+  // Pattern weights (sum should equal 12 to keep total = yearly)
+  // Some months get big payouts, some small
+  const pattern = [1.4, 0.6, 1.1, 1.8, 0.7, 1.0, 1.5, 0.8, 1.2, 1.6, 0.7, 1.6];
+  // Normalize
+  const patternSum = pattern.reduce((a,b)=>a+b, 0);
+  const normalized = pattern.map(p => p / patternSum * 12);
+
+  let calHTML = '';
+  let calTotal = 0;
+  normalized.forEach((mult, i) => {
+    const payout = monthlyAvg * mult;
+    calTotal += payout;
+    const isBig = mult > 1.3;
+    const isHigh = mult > 1.0;
+    calHTML += `
+      <div class="cal-cell ${isHigh ? 'has-payout' : ''}">
+        <div class="month">${months[i]}</div>
+        <div class="amount ${isBig ? 'amount-big' : ''}">${fmt(payout)} ₽</div>
+      </div>
+    `;
+  });
+  document.getElementById('calGrid').innerHTML = calHTML;
+  document.getElementById('calYearTotal').textContent = fmt(yearlyIncome) + ' ₽';
+
+  // VS deposit
+  const depositRateAvg = 0.16; // среднестатистический вклад
+  const depositMonthly = amount * depositRateAvg / 12;
+  const diff = monthlyIncome - depositMonthly;
+  document.getElementById('vsDeposit').innerHTML =
+    `На вкладе под 16% те же деньги дали бы <b style="color: var(--gold);">${fmt(depositMonthly)} ₽/мес</b>`;
+  document.getElementById('vsDepositText').innerHTML =
+    `Разница в твою пользу — <b>${fmt(diff)} ₽ каждый месяц</b> или <b>${fmt(diff * 12)} ₽ в год</b>. За 5 лет — это <b>${fmt(diff * 12 * 5)} ₽</b>. И это при условии, что ставка по вкладу не упадёт — а она упадёт, как только ЦБ снизит ключевую.`;
+
+  // Portfolio breakdown
+  let pbHTML = '';
+  portfolioBreakdown.forEach(p => {
+    pbHTML += `
+      <div class="compare-line">
+        <span class="label">${p.name}</span>
+        <span class="value">${p.share}% (доходность ${p.yield})</span>
+      </div>
+    `;
+  });
+  pbHTML += `
+    <div class="compare-line">
+      <span class="label">Итого средняя доходность</span>
+      <span class="value">${(rate * 100).toFixed(0)}% годовых</span>
+    </div>
+  `;
+  document.getElementById('portfolioBreakdown').innerHTML = pbHTML;
+
+  // Real inflation rate
+  const realRate = ((1 + rate) / (1 + INFLATION) - 1) * 100;
+  document.getElementById('portfRate2').textContent = (rate * 100).toFixed(0) + '%';
+  document.getElementById('realRate').textContent = realRate.toFixed(0) + '%';
+
+  // Verdict
+  document.getElementById('verdict2').innerHTML = `
+    <b>${fmt(monthlyIncome)} ₽ каждый месяц</b> — это и есть «вторая зарплата». Она не требует ходить на работу: купила облигации — деньги капают на брокерский счёт по расписанию.<br><br>
+    Важный нюанс: <b>тело капитала остаётся целым</b>. Через ${selectedRisk === 'high' ? '5' : '10'} лет ${fmt(amount)} ₽ всё ещё будут твоими — можно продать или оставить дальше работать. Это принципиальное отличие от пенсии или вклада: ты не «проедаешь» деньги, ты живёшь на проценты.<br><br>
+    Главный вопрос — <b>не "сколько это даст"</b>, а <b class="gold">"какие именно облигации купить"</b>. Один неправильный выпуск, и доходность из 17% превращается в −10%. Дальше — последнее зеркало: что всё это значит для пенсии.
+  `;
+
+  document.getElementById('result2').classList.add('show');
+  document.getElementById('microFact2').style.display = 'block';
+  document.getElementById('continueBtn2').style.display = 'block';
+
+  setTimeout(() => {
+    document.getElementById('result2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// ============================================
+// ШАГ 3 — Пенсия (3 сценария)
+// ============================================
+const salaryInput = document.getElementById('salary');
+const ageInput = document.getElementById('age');
+const stageInput = document.getElementById('stage');
+const savingsInput = document.getElementById('savings');
+const calcBtn3 = document.getElementById('calcBtn3');
+
+[salaryInput, savingsInput].forEach(formatInput);
+[ageInput, stageInput].forEach(inp => {
+  inp.addEventListener('input', (e) => {
+    e.target.value = e.target.value.replace(/[^\d]/g, '');
+  });
+});
+
+document.querySelectorAll('[data-gender]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-gender]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.step3.gender = btn.dataset.gender;
+    validateStep3();
+  });
+});
+
+[salaryInput, ageInput, stageInput, savingsInput].forEach(inp => {
+  inp.addEventListener('input', validateStep3);
+});
+
+function validateStep3() {
+  const s = rawNumber(salaryInput.value);
+  const a = parseInt(ageInput.value);
+  const st = parseInt(stageInput.value);
+  const sv = rawNumber(savingsInput.value);
+  calcBtn3.disabled = !(s >= 20000 && a >= 18 && a <= 70 && st >= 0 && st <= a && sv >= 0 && state.step3.gender);
+}
+
+calcBtn3.addEventListener('click', calculateStep3);
+
+function calculateStep3() {
+  const salary = rawNumber(salaryInput.value);
+  const age = parseInt(ageInput.value);
+  const stage = parseInt(stageInput.value);
+  const savings = rawNumber(savingsInput.value);
+  const gender = state.step3.gender;
+
+  const retireAge = gender === 'female' ? RETIRE_AGE_F : RETIRE_AGE_M;
+  const yearsLeft = Math.max(0, retireAge - age);
+  const totalStage = stage + yearsLeft;
+
+  // Государственная пенсия (СФР)
+  const annualSalary = salary * 12;
+  const pointsPerYear = Math.min(10, (annualSalary / MAX_BASE_YEAR) * 10);
+  const totalPoints = pointsPerYear * totalStage;
+  const eligible = totalPoints >= 30 && totalStage >= 15;
+
+  let pension1; // только государство (в рублях 2026)
+  if (eligible) {
+    pension1 = totalPoints * POINT_VALUE + FIXED_PAYMENT;
+  } else {
+    pension1 = 15000; // социальная пенсия примерно
+  }
+
+  // Сценарий 2: государство + накопления на вкладе
+  // Ставка по вкладу падает на длинной дистанции, в среднем считаем 10% годовых
+  const depositRateAvg = 0.10;
+  const monthsToRetire = yearsLeft * 12;
+  // FV аннуитета: PMT * ((1+r)^n - 1) / r где r - месячная
+  let depositCapital;
+  if (yearsLeft > 0 && savings > 0) {
+    const rMonthly = depositRateAvg / 12;
+    depositCapital = savings * (Math.pow(1 + rMonthly, monthsToRetire) - 1) / rMonthly;
+  } else {
+    depositCapital = 0;
+  }
+  // Капитал генерирует доход без проедания (берем 8% — реалистично к пенсии для вкладов)
+  const depositMonthlyIncome = depositCapital * 0.08 / 12;
+  // Приводим к покупательной способности 2026
+  const depositMonthlyReal = depositMonthlyIncome / Math.pow(1 + INFLATION, yearsLeft);
+  const pension2 = pension1 + depositMonthlyReal;
+
+  // Сценарий 3: государство + портфель облигаций
+  // Берем 15% годовых на горизонте к пенсии (консервативно)
+  let bondCapital;
+  if (yearsLeft > 0 && savings > 0) {
+    const rMonthly = PENSION_PORTFOLIO_RATE / 12;
+    bondCapital = savings * (Math.pow(1 + rMonthly, monthsToRetire) - 1) / rMonthly;
+  } else {
+    bondCapital = 0;
+  }
+  // На пенсии портфель облигаций даёт 12-15% годовых купонами без проедания тела
+  const bondMonthlyIncome = bondCapital * 0.13 / 12;
+  const bondMonthlyReal = bondMonthlyIncome / Math.pow(1 + INFLATION, yearsLeft);
+  const pension3 = pension1 + bondMonthlyReal;
+
+  // Приводим пенсию к покупательной способности 2026 (госпенсия номинально через yearsLeft)
+  // Сама формула СФР даёт пенсию в 2026 рублях относительно текущих коэффициентов
+  // Но через yearsLeft эти коэффициенты обесценятся
+  // Предполагаем индексацию по инфляции — тогда покупательная способность сохраняется
+  // Для honesty: pension1 уже в "рублях 2026"
+
+  state.step3.scenarios = { pension1, pension2, pension3, yearsLeft, retireAge, totalStage, totalPoints, eligible, savings, depositCapital, bondCapital };
+
+  // Render scenarios
+  document.getElementById('scenario1Value').textContent = fmt(pension1);
+  document.getElementById('scenario2Value').textContent = fmt(pension2);
+  document.getElementById('scenario3Value').textContent = fmt(pension3);
+
+  document.getElementById('scenario1Desc').innerHTML = eligible
+    ? `Страховая пенсия по формуле СФР. <b>${Math.round(totalPoints)} баллов</b> × 156,76 ₽ + фиксированная выплата.`
+    : `Социальная пенсия — стажа и баллов недостаточно для страховой.`;
+
+  document.getElementById('scenario2Desc').innerHTML = savings > 0 && yearsLeft > 0
+    ? `Откладываешь ${fmt(savings)} ₽/мес на вклад под ~10% годовых (средняя ставка на длинной дистанции). Капитал к пенсии: <b>${fmt(depositCapital)} ₽</b>.`
+    : `Без дополнительных накоплений сценарий совпадает с государственным.`;
+
+  document.getElementById('scenario3Desc').innerHTML = savings > 0 && yearsLeft > 0
+    ? `Те же ${fmt(savings)} ₽/мес — но в портфель ОФЗ + корпоратов под 15% годовых с реинвестированием купонов. Капитал к пенсии: <b>${fmt(bondCapital)} ₽</b>.`
+    : `С твоей текущей картиной — этот сценарий аналогичен предыдущим.`;
+
+  // Reality block
+  const ratio = pension3 / salary * 100;
+  document.getElementById('pensionReality').innerHTML =
+    `Это <b style="color: var(--gold);">${Math.round(ratio)}%</b> от твоей текущей зарплаты`;
+
+  let realityComment;
+  if (ratio < 30) {
+    realityComment = 'Это очень мало. Государство даст четверть или меньше от того, к чему ты привык. Без капитала, который сам генерирует доход — придётся резко снижать уровень жизни.';
+  } else if (ratio < 50) {
+    realityComment = 'Это ниже половины зарплаты. Жить можно, но привычный уровень не получится поддержать — нужен дополнительный источник дохода.';
+  } else if (ratio < 70) {
+    realityComment = 'Это уже близко к комфортному уровню. Эксперты считают нормой 70% — облигационный сценарий приближает тебя к этой планке.';
+  } else {
+    realityComment = 'Это близко или превышает комфортный коэффициент замещения 70%. Облигационный сценарий даёт реальную финансовую независимость на пенсии.';
+  }
+
+  document.getElementById('pensionRealityText').innerHTML =
+    `${realityComment}<br><br>Эксперты считают комфортным <b>коэффициент замещения 70%</b> — то есть пенсия должна быть минимум 70% от привычной зарплаты. У большинства россиян получается 20–30%.`;
+
+  // Breakdown
+  let pbHTML = `
+    <div class="compare-line">
+      <span class="label">Возраст выхода на пенсию</span>
+      <span class="value">${retireAge} ${getYearWord(retireAge)}</span>
+    </div>
+    <div class="compare-line">
+      <span class="label">До пенсии осталось</span>
+      <span class="value">${yearsLeft} ${getYearWord(yearsLeft)}</span>
+    </div>
+    <div class="compare-line">
+      <span class="label">Баллов накопишь к выходу</span>
+      <span class="value">${Math.round(totalPoints)} баллов</span>
+    </div>
+  `;
+  if (savings > 0 && yearsLeft > 0) {
+    pbHTML += `
+      <div class="compare-line">
+        <span class="label">Капитал на вкладе (10% годовых)</span>
+        <span class="value bad">${fmt(depositCapital)} ₽</span>
+      </div>
+      <div class="compare-line">
+        <span class="label">Капитал в облигациях (15% годовых)</span>
+        <span class="value good">${fmt(bondCapital)} ₽</span>
+      </div>
+      <div class="compare-line">
+        <span class="label">Разница в накопленном капитале</span>
+        <span class="value">+${fmt(bondCapital - depositCapital)} ₽</span>
+      </div>
+    `;
+  }
+  document.getElementById('pensionBreakdown').innerHTML = pbHTML;
+
+  // Years label
+  document.getElementById('yearsToRetire').textContent = `${yearsLeft} ${getYearWord(yearsLeft)}`;
+
+  // Verdict
+  const pensionDiff = pension3 - pension1;
+  let verdictHTML;
+  if (yearsLeft > 20) {
+    verdictHTML = `
+      У тебя впереди <b>${yearsLeft} ${getYearWord(yearsLeft)}</b> до пенсии — это <b class="gold">главное твоё преимущество</b>. Сложный процент за такой срок превращает скромные ежемесячные взносы в капитал, которого хватит на спокойную старость.<br><br>
+      Разница между «государство + вклад» и «государство + облигации» в твоём случае — <b>${fmt(pensionDiff - (pension2 - pension1))} ₽ каждый месяц</b> на пенсии. Не потому, что облигации «волшебные», а потому что 5% разницы в годовой доходности на горизонте 20+ лет дают капитал в 2 раза больше.<br><br>
+      Откладывать сейчас по чуть-чуть — единственный рабочий способ. Чем позже начнёшь, тем больше нужно вкладывать в месяц.
+    `;
+  } else if (yearsLeft > 10) {
+    verdictHTML = `
+      ${yearsLeft} ${getYearWord(yearsLeft)} — это ещё <b>достаточно времени</b>, чтобы построить капитал на пенсию. Не идеальный горизонт, но рабочий.<br><br>
+      Главное — не откладывать решение. Каждый год без накоплений потом потребует двойного компенсирования. Облигации на этом сроке работают почти на полную мощность сложного процента: разница со вкладом — <b>${fmt(pension3 - pension2)} ₽ каждый месяц</b> на пенсии.
+    `;
+  } else if (yearsLeft > 0) {
+    verdictHTML = `
+      До пенсии осталось мало — <b>${yearsLeft} ${getYearWord(yearsLeft)}</b>. Сложный процент за такой срок уже не даст драматичного эффекта. Но облигации всё равно работают лучше вклада: купоны фиксированы, ставка не пересматривается.<br><br>
+      Главное сейчас — <b>максимизировать ежемесячный взнос</b> и убедиться, что капитал к пенсии будет работать на тебя, а не лежать мёртвым грузом.
+    `;
+  } else {
+    verdictHTML = `
+      Ты уже на пенсии или близко к ней. Главная задача сейчас — <b>не дать накоплениям проедаться быстрее, чем они приносят доход</b>. Облигации могут стать тем самым инструментом, который даёт ежемесячный купонный доход — добавка к пенсии без рисков фондового рынка.
+    `;
+  }
+  document.getElementById('verdict3').innerHTML = verdictHTML;
+
+  document.getElementById('result3').classList.add('show');
+  document.getElementById('continueBtn3').style.display = 'block';
+
+  setTimeout(() => {
+    document.getElementById('result3').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// ============================================
+// ШАГ 4 — Финал
+// ============================================
+function fillFinalSummary() {
+  document.getElementById('finalTerm').textContent = `${state.step1.term} ${getYearWord(state.step1.term)}`;
+  document.getElementById('finalLoss').textContent = '−' + fmt(state.step1.loss) + ' ₽';
+  document.getElementById('finalMonthly').textContent = fmt(state.step2.monthly) + ' ₽';
+  const pd = state.step3.scenarios.pension3 - state.step3.scenarios.pension1;
+  document.getElementById('finalPensionDiff').textContent = '+' + fmt(pd) + ' ₽/мес';
+}
+
+// Hook fillFinalSummary into goToStep
+const originalGoToStep = goToStep;
+goToStep = function(n) {
+  originalGoToStep(n);
+  if (n === 4) fillFinalSummary();
+};
+
+// ============================================
+// RESET
+// ============================================
+function resetAll() {
+  depositAmount.value = '';
+  depositRate.value = '';
+  investAmount.value = '';
+  salaryInput.value = '';
+  ageInput.value = '';
+  stageInput.value = '';
+  savingsInput.value = '';
+  document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('[data-depterm="3"]').forEach(b => b.classList.add('active'));
+  document.querySelectorAll('[data-depcap="yes"]').forEach(b => b.classList.add('active'));
+  document.querySelectorAll('[data-risk="mid"]').forEach(b => b.classList.add('active'));
+  depTerm = 3; depCap = true; selectedRisk = 'mid';
+  state.step1 = { amount: 0, rate: 0, term: 3, capitalization: true, depositGain: 0, bondGain: 0, loss: 0 };
+  state.step2 = { amount: 0, risk: 'mid', rate: PORTFOLIO_MID, monthly: 0, yearly: 0 };
+  state.step3 = { salary: 0, gender: null, age: 0, stage: 0, savings: 0, scenarios: {} };
+  document.getElementById('result1').classList.remove('show');
+  document.getElementById('result2').classList.remove('show');
+  document.getElementById('result3').classList.remove('show');
+  document.getElementById('microFact1').style.display = 'none';
+  document.getElementById('microFact2').style.display = 'none';
+  document.getElementById('continueBtn1').style.display = 'none';
+  document.getElementById('continueBtn2').style.display = 'none';
+  document.getElementById('continueBtn3').style.display = 'none';
+  calcBtn1.disabled = true;
+  calcBtn2.disabled = true;
+  calcBtn3.disabled = true;
+  goToStep(0);
+}
+</script>
+
+</body>
+</html>
